@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.hominluo.airpods",
   "name": "Bluetooth Headphones",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "Homin Luo",
   "license": "MIT",
   "description": "Call/music mode, call codec (mSBC/CVSD) and playback codec for any connected Bluetooth headphones (built for AirPods); shows whether the kernel mSBC fix is loaded.",

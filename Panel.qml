@@ -5,6 +5,7 @@ import Quickshell.Io
 import Quickshell.Bluetooth
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Bluetooth headphones control panel (written for the AirPods, hence the id).
 //
@@ -75,11 +76,11 @@ Panel {
   property bool popupArmed: false
 
   readonly property color hoverFill: bar
-    ? Style.hoverFillFor(bar.foreground, Color.accent)
-    : Style.hoverFillFor(Color.foreground, Color.accent)
+    ? Style.hoverFillFor(bar.foreground, Commons.Color.accent)
+    : Style.hoverFillFor(Commons.Color.foreground, Commons.Color.accent)
   readonly property color selectedFill: bar
-    ? Style.selectedFillFor(bar.foreground, Color.accent)
-    : Style.selectedFillFor(Color.foreground, Color.accent)
+    ? Style.selectedFillFor(bar.foreground, Commons.Color.accent)
+    : Style.selectedFillFor(Commons.Color.foreground, Commons.Color.accent)
 
   readonly property bool msbcOffered: root.infoHfpCodecs.indexOf("msbc") >= 0
 
@@ -237,7 +238,7 @@ Panel {
     signal picked()
 
     current: active
-    foreground: root.bar ? root.bar.foreground : Color.foreground
+    foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
     fill: root.hoverFill
     currentFill: root.selectedFill
     opacity: enabledRow ? 1.0 : 0.4
@@ -255,7 +256,7 @@ Panel {
       Text {
         textFormat: Text.PlainText
         text: choice.glyph
-        color: root.bar ? root.bar.foreground : Color.foreground
+        color: root.bar ? root.bar.foreground : Commons.Color.foreground
         font.family: root.bar ? root.bar.fontFamily : Style.font.family
         font.pixelSize: Style.font.title
         width: Style.space(22)
@@ -271,7 +272,7 @@ Panel {
         Text {
           textFormat: Text.PlainText
           text: choice.title
-          color: root.bar ? root.bar.foreground : Color.foreground
+          color: root.bar ? root.bar.foreground : Commons.Color.foreground
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.body
           font.bold: choice.active
@@ -283,7 +284,7 @@ Panel {
           textFormat: Text.PlainText
           visible: choice.subtitle !== ""
           text: choice.subtitle
-          color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.5)
+          color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.5)
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.caption
           elide: Text.ElideRight
@@ -334,7 +335,7 @@ Panel {
             id: heroIcon
             textFormat: Text.PlainText
             text: root.infoMode === "music" ? "󰋐" : "󰋎"
-            color: root.bar ? root.bar.foreground : Color.foreground
+            color: root.bar ? root.bar.foreground : Commons.Color.foreground
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.display
             anchors.left: parent.left
@@ -352,7 +353,7 @@ Panel {
             Text {
               textFormat: Text.PlainText
               text: root.infoName
-              color: root.bar ? root.bar.foreground : Color.foreground
+              color: root.bar ? root.bar.foreground : Commons.Color.foreground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.title
               font.bold: true
@@ -363,7 +364,7 @@ Panel {
             Text {
               textFormat: Text.PlainText
               text: root.codecLabel
-              color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.4)
+              color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.4)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -375,7 +376,7 @@ Panel {
         }
 
         // ---------- Mode ----------
-        PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+        PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
         Column {
           width: parent.width
@@ -383,7 +384,7 @@ Panel {
 
           PanelSectionHeader {
             text: "MODE"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
           }
 
@@ -418,7 +419,7 @@ Panel {
         }
 
         // ---------- Call codec ----------
-        PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+        PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
         Column {
           width: parent.width
@@ -426,7 +427,7 @@ Panel {
 
           PanelSectionHeader {
             text: root.infoInCall ? "CALL CODEC" : "CALL CODEC — PICK DURING A CALL"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
           }
 
@@ -454,7 +455,7 @@ Panel {
         }
 
         // ---------- Playback quality ----------
-        PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+        PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
         Column {
           width: parent.width
@@ -466,7 +467,7 @@ Panel {
             text: !root.infoInCall ? "PLAYBACK QUALITY"
               : root.infoA2dpPick !== "" ? "PLAYBACK QUALITY — " + root.codecTitle(root.infoA2dpPick).toUpperCase() + " AFTER THE CALL"
               : "PLAYBACK QUALITY — UNAVAILABLE IN A CALL"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
           }
 
@@ -489,7 +490,7 @@ Panel {
         }
 
         // ---------- Link ----------
-        PanelSeparator { foreground: root.bar ? root.bar.foreground : Color.foreground }
+        PanelSeparator { foreground: root.bar ? root.bar.foreground : Commons.Color.foreground }
 
         Column {
           width: parent.width
@@ -497,7 +498,7 @@ Panel {
 
           PanelSectionHeader {
             text: "LINK"
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
           }
 
@@ -515,7 +516,7 @@ Panel {
               bits.push("kernel mSBC fix " + (root.infoQuirk ? "active" : "MISSING"))
               return bits.join("  ·  ")
             }
-            color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.5)
+            color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.5)
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.caption
           }
@@ -528,7 +529,7 @@ Panel {
             width: parent.width
             wrapMode: Text.WordWrap
             text: "btbcm_apple_quirk is not loaded: mSBC calls will be silent. Use CVSD for now, then rebuild btbcm-apple-quirk (dkms) and reboot."
-            color: root.bar ? root.bar.foreground : Color.foreground
+            color: root.bar ? root.bar.foreground : Commons.Color.foreground
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.caption
             font.bold: true
@@ -543,7 +544,7 @@ Panel {
             width: parent.width
             wrapMode: Text.WordWrap
             text: root.infoUsers + " is holding the mic, so playback stays in call quality. Pick Music to force it back."
-            color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.3)
+            color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.3)
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.caption
             topPadding: Style.space(4)
